@@ -1,0 +1,13 @@
+Options -Indexes -ExecCGI
+<IfModule mod_php.c>
+    php_flag engine Off
+</IfModule>
+<FilesMatch "^(?![a-f0-9]{32}\.(jpg|png|webp)$).+">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^[a-f0-9]{32}\.(jpg|png|webp)$">
+    SetHandler default-handler
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>
