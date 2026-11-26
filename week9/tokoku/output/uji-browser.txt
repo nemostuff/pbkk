@@ -1,0 +1,13 @@
+PASS | Katalog, kategori, detail | Dua banner dan foto termuat; kategori berisi dan kosong benar; detail Sepatu Rp325.000.
+PASS | Keranjang | Tambah, ubah jumlah, hapus satu dan kosongkan keranjang berhasil; 2 barang total Rp650.000.
+PASS | Registrasi dan login | Konfirmasi salah dan password salah ditolak; pembeli baru kembali ke checkout tanpa kehilangan keranjang.
+PASS | Checkout | Pesanan tersimpan, tampil lagi setelah buka ulang, keranjang kosong; metode BCA dan JNE tercatat sebagai demo.
+PASS | Stok dan logout | Stok 12 → 10, invoice pembeli tidak dapat dibuka setelah keluar.
+PASS | Kelola produk admin | Tambah dengan JPG, periksa gambar, ubah nama dan stok ke nol, cek status habis dan hapus.
+PASS | Invoice administrator | Daftar dan detail sesuai pembelian; PDF dicetak dari halaman detail.
+PASS | Pembatasan admin | Akun pembeli menerima HTTP 403 saat membuka admin langsung.
+PASS | Viewport 390px | Katalog tidak meluber horizontal.
+PASS | Log browser | Tidak ada kesalahan tak terduga: ["Failed to load resource: the server responded with a status of 404 (Not Found)","Failed to load resource: the server responded with a status of 404 (Not Found)","Failed to load resource: the server responded with a status of 403 (Forbidden)"]
+PASS | Impor seed bersih | Admin dari demo.sql dapat login.
+PASS | Harga berubah saat checkout | Form lama ditolak, total baru Rp660.000, tanpa invoice dan stok masih 12.
+PASS | Stok turun saat checkout | Permintaan 2 unit saat stok 1 ditolak, tanpa invoice atau pengurangan stok tambahan.

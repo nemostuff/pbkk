@@ -1,0 +1,20 @@
+PASS | Login dan proteksi admin | Admin anonim dialihkan; kata sandi salah ditolak; admin sah melihat dashboard.
+PASS | Jurusan | Tambah, detail, ubah, hapus melalui browser.
+PASS | Program Studi | Tambah, detail, ubah, hapus melalui browser.
+PASS | Dosen | Tambah, detail, ubah, hapus melalui browser.
+PASS | Mata Kuliah | Tambah, detail, ubah, hapus melalui browser.
+PASS | Mahasiswa | Tambah, detail, ubah, hapus melalui browser.
+PASS | Tahun Akademik | Tambah, detail, ubah, hapus melalui browser.
+PASS | Users | Tambah, detail, ubah, hapus melalui browser.
+PASS | Informasi Kampus | Tambah, detail, ubah, hapus melalui browser.
+PASS | KRS | Cari NIM/tahun, tambah, duplikasi ditolak dan hapus; total 5 → 8 → 5.
+PASS | Input Nilai, KHS, Transkrip | IF102 diubah B → C; IPS dan IPK 3,20; transkrip diekspor PDF.
+PASS | Identitas, Tentang, Informasi | Identitas dan isi tampil di portal, bersama pengumuman.
+PASS | Hubungi Kami | Pesan publik masuk ke admin; SMTP kosong ditolak.
+PASS | Viewport 390px | Beranda tidak meluber horizontal.
+PASS | Logout | Sesi berakhir dan dashboard kembali dialihkan.
+PASS | Log browser | []
+PASS | Impor seed bersih | Admin dari demo.sql dapat login.
+PASS | Ubah KRS | IF102 → IF103, total 5 → 6; nilai lama tidak terbawa.
+PASS | SMTP loopback | Server lokal menerima envelope dan isi; status tersimpan setelah halaman dibuka ulang. SMTP Gmail/TLS tidak diuji.
+PASS | Users: email, level, blokir | Admin dari seed baru masuk. Akun diblokir dan level user tidak dapat masuk admin. Setelah diaktifkan sebagai admin, login dan penghapusan oleh admin lain berhasil. Penurunan level akun aktif ditolak.
