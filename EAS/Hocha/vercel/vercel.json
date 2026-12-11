@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "https://backend-hocha.example/"
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://backend-hocha.example/:path*"
+    }
+  ]
+}

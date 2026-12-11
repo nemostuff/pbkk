@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: hocha-backend
+    runtime: docker
+    rootDir: EAS/Hocha/backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: CI_ENVIRONMENT
+        value: production
+      - key: HOCHA_APP_URL
+        sync: false
+      - key: HOCHA_COOKIE_SECURE
+        sync: false
+      - key: HOCHA_DB_HOST
+        sync: false
+      - key: HOCHA_DB_PORT
+        sync: false
+      - key: HOCHA_DB_NAME
+        sync: false
+      - key: HOCHA_DB_USER
+        sync: false
+      - key: HOCHA_DB_PASSWORD
+        sync: false
+      - key: HOCHA_DB_SSL
+        sync: false
+      - key: HOCHA_ADMIN_EMAIL
+        sync: false
+      - key: HOCHA_ADMIN_PASSWORD
+        sync: false
