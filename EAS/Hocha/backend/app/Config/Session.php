@@ -4,6 +4,7 @@ namespace Config;
 
 use CodeIgniter\Config\BaseConfig;
 use CodeIgniter\Session\Handlers\BaseHandler;
+use CodeIgniter\Session\Handlers\DatabaseHandler;
 use CodeIgniter\Session\Handlers\FileHandler;
 
 class Session extends BaseConfig
@@ -125,4 +126,17 @@ class Session extends BaseConfig
      * seconds.
      */
     public int $lockMaxRetries = 300;
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        $useDbSession = filter_var(getenv('VERCEL'), FILTER_VALIDATE_BOOLEAN)
+            || strtolower((string) env('HOCHA_SESSION_DRIVER', '')) === 'database';
+
+        if ($useDbSession) {
+            $this->driver = DatabaseHandler::class;
+            $this->savePath = 'ci_sessions';
+        }
+    }
 }

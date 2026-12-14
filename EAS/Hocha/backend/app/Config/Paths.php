@@ -87,4 +87,11 @@ class Paths
      * value - the directory should not be publicly accessible.
      */
     public string $envDirectory = __DIR__ . '/../../';
+
+    public function __construct()
+    {
+        if (filter_var(getenv('VERCEL'), FILTER_VALIDATE_BOOLEAN)) {
+            $this->writableDirectory = '/tmp/hocha-writable';
+        }
+    }
 }

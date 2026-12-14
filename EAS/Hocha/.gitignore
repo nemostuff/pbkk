@@ -1,8 +1,11 @@
 # Vercel local metadata
+.vercel
 vercel/.vercel
+backend/.vercel
 
 # Backend secrets & dependencies
 backend/.env
+backend/.env.local
 backend/vendor/
 
 # CodeIgniter writable runtime files (keep directory placeholders)

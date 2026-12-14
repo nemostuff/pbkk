@@ -86,6 +86,7 @@ class Manage extends FoodController
         $data['name'] = trim($data['name']);
         $data['description'] = trim($data['description'] ?? '');
         $upload = null;
+        $uploadStoredInDb = false;
         if ($type === 'menu') {
             if (!$db->table('categories')->where('id', $data['category_id'])->countAllResults()) {
                 return $this->backWith($form, 'Pilih kategori yang tersedia.');
@@ -98,7 +99,20 @@ class Manage extends FoodController
                     return redirect()->to(site_url($form))->withInput()->with('error', 'Unggah JPG, PNG, atau WebP maksimal 3 MB dan 5.000 piksel per sisi.');
                 }
                 $upload = bin2hex(random_bytes(16)) . '.' . $extensions[$info['mime']];
-                $file->move(WRITEPATH . 'uploads', $upload);
+                if (filter_var(getenv('VERCEL'), FILTER_VALIDATE_BOOLEAN)) {
+                    $bytes = file_get_contents($file->getTempName());
+                    if ($bytes === false) {
+                        return redirect()->to(site_url($form))->withInput()->with('error', 'Gagal membaca file gambar yang diunggah.');
+                    }
+                    $db->table('uploaded_files')->insert([
+                        'filename'  => $upload,
+                        'mime_type' => $info['mime'],
+                        'data'      => $bytes,
+                    ]);
+                    $uploadStoredInDb = true;
+                } else {
+                    $file->move(WRITEPATH . 'uploads', $upload);
+                }
                 $data['image'] = 'upload/' . $upload;
             }
         }
@@ -111,7 +125,11 @@ class Manage extends FoodController
             }
         } catch (\CodeIgniter\Database\Exceptions\DatabaseException $error) {
             if ($upload) {
-                unlink(WRITEPATH . 'uploads/' . $upload);
+                if ($uploadStoredInDb) {
+                    $db->table('uploaded_files')->where('filename', $upload)->delete();
+                } elseif (is_file(WRITEPATH . 'uploads/' . $upload)) {
+                    unlink(WRITEPATH . 'uploads/' . $upload);
+                }
             }
             return match ((int) $error->getCode()) {
                 1062 => $this->backWith($form, 'Nama tersebut sudah digunakan.'),
@@ -158,12 +176,24 @@ class Manage extends FoodController
 
     public function photo(string $name)
     {
-        if (!preg_match('/^[a-f0-9]{32}\.(jpg|png|webp)$/D', $name) || !is_file(WRITEPATH . 'uploads/' . $name)) {
+        if (!preg_match('/^[a-f0-9]{32}\.(jpg|png|webp)$/D', $name)) {
             throw PageNotFoundException::forPageNotFound();
         }
         $types = ['jpg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp'];
-        return $this->response->setContentType($types[pathinfo($name, PATHINFO_EXTENSION)])
-            ->setHeader('Cache-Control', 'public, max-age=86400')->setBody(file_get_contents(WRITEPATH . 'uploads/' . $name));
+        $path = WRITEPATH . 'uploads/' . $name;
+        if (is_file($path)) {
+            return $this->response->setContentType($types[pathinfo($name, PATHINFO_EXTENSION)])
+                ->setHeader('Cache-Control', 'public, max-age=86400')->setBody(file_get_contents($path));
+        }
+        $row = db_connect()->table('uploaded_files')->select('mime_type, data')->where('filename', $name)->get()->getRowArray();
+        if (!$row) {
+            throw PageNotFoundException::forPageNotFound();
+        }
+        $mime = is_string($row['mime_type'] ?? null) && $row['mime_type'] !== ''
+            ? $row['mime_type']
+            : $types[pathinfo($name, PATHINFO_EXTENSION)];
+        return $this->response->setContentType($mime)
+            ->setHeader('Cache-Control', 'public, max-age=86400')->setBody($row['data']);
     }
 
     public function users()

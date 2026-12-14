@@ -78,6 +78,22 @@ CREATE TABLE IF NOT EXISTS order_status_history (
  FOREIGN KEY (actor_id) REFERENCES users(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS ci_sessions (
+ id VARCHAR(128) NOT NULL,
+ ip_address VARCHAR(45) NOT NULL,
+ timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+ data BLOB NOT NULL,
+ PRIMARY KEY (id),
+ INDEX ci_sessions_timestamp (timestamp)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS uploaded_files (
+ filename VARCHAR(64) NOT NULL PRIMARY KEY,
+ mime_type VARCHAR(64) NOT NULL,
+ data MEDIUMBLOB NOT NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 INSERT IGNORE INTO categories (id, name, description) VALUES
  (1,'Matcha','Teh hijau bubuk dengan rasa umami.'),
  (2,'Teh Hitam','Seduhan teh hitam dingin.'),

@@ -202,9 +202,25 @@ class Database extends Config
 
         $useSsl = filter_var(env('HOCHA_DB_SSL', false), FILTER_VALIDATE_BOOLEAN);
         if ($useSsl) {
-            $sslCa = trim((string) env('HOCHA_DB_SSL_CA', '/etc/ssl/certs/ca-certificates.crt'));
+            $sslCa = trim((string) env('HOCHA_DB_SSL_CA', ''));
+            if ($sslCa === '') {
+                foreach ([
+                    '/etc/ssl/certs/ca-certificates.crt',
+                    '/etc/pki/tls/certs/ca-bundle.crt',
+                    '/etc/ssl/certs/ca-bundle.crt',
+                    '/etc/ssl/cert.pem',
+                ] as $candidate) {
+                    if (is_file($candidate)) {
+                        $sslCa = $candidate;
+                        break;
+                    }
+                }
+                if ($sslCa === '') {
+                    $sslCa = '/etc/ssl/certs/ca-certificates.crt';
+                }
+            }
             $this->default['encrypt'] = [
-                'ssl_ca'     => $sslCa !== '' ? $sslCa : '/etc/ssl/certs/ca-certificates.crt',
+                'ssl_ca'     => $sslCa,
                 'ssl_verify' => true,
             ];
         } else {
