@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="415" viewBox="0 0 720 415">
+  <rect width="720" height="415" fill="#dbeafe"/>
+  <rect x="402" y="0" width="318" height="415" fill="#123b72"/>
+  <path d="M468 105 530 87l37 52v189l-37-50-62 10zm197 0-62-18-36 52v189l36-50 62 10z" fill="#fff"/>
+  <path d="M484 156l40-12m-40 53 40-12m124-29-40-12m40 53-40-12" stroke="#2563eb" stroke-width="6"/>
+  <g fill="#123b72" font-family="Arial,sans-serif" font-weight="700">
+    <text x="35" y="68" font-size="19" letter-spacing="3">TIKETIN / DEMO</text>
+    <text x="34" y="171" font-size="52">BUKA</text>
+    <text x="34" y="230" font-size="52">WAWASAN</text>
+    <text x="36" y="348" font-size="17">KEGIATAN PENDIDIKAN</text>
+  </g>
+</svg>

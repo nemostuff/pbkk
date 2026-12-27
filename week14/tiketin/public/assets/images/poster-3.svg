@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="415" viewBox="0 0 720 415">
+  <rect width="720" height="415" fill="#f5e7cb"/>
+  <path fill="#123b72" d="M440 0h280v415H430z"/>
+  <path d="M369 285c138 88 283-36 179-136-64-60-151-16-142 34 12 62 126 49 129-69 2-66-59-95-113-91" fill="none" stroke="#2563eb" stroke-width="45"/>
+  <path fill="#f59e0b" d="M558 354 619 137l101 150v67z"/>
+  <g fill="#132947" font-family="Arial,sans-serif" font-weight="700">
+    <text x="35" y="68" font-size="19" letter-spacing="3">TIKETIN / DEMO</text>
+    <text x="34" y="169" font-size="52">PASAR</text>
+    <text x="34" y="225" font-size="52">RUPA</text>
+    <text x="36" y="348" font-size="17">FESTIVAL &amp; PAMERAN</text>
+  </g>
+</svg>

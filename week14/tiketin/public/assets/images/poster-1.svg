@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="415" viewBox="0 0 720 415">
+  <rect width="720" height="415" fill="#0d2a51"/>
+  <path fill="#2563eb" d="M460 0h260v415H330z"/>
+  <circle cx="548" cy="205" r="158" fill="#f2b34c"/>
+  <g fill="none" stroke="#0d2a51" stroke-width="3">
+    <circle cx="548" cy="205" r="132"/><circle cx="548" cy="205" r="109"/><circle cx="548" cy="205" r="83"/><circle cx="548" cy="205" r="55"/>
+  </g>
+  <circle cx="548" cy="205" r="34" fill="#0d2a51"/><circle cx="548" cy="205" r="6" fill="white"/>
+  <g fill="#fff" font-family="Arial,sans-serif" font-weight="700">
+    <text x="35" y="68" font-size="19" letter-spacing="3">TIKETIN / DEMO</text>
+    <text x="32" y="167" font-size="52">MUSIK</text>
+    <text x="32" y="224" font-size="52">DI KOTA</text>
+    <text x="36" y="348" font-size="17">KONSER &amp; PERTUNJUKAN</text>
+  </g>
+</svg>

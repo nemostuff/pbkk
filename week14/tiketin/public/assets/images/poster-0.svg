@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="415" viewBox="0 0 720 415">
+  <rect width="720" height="415" fill="#f1b44b"/>
+  <path fill="#123b72" d="M416 0h304v415H206L416 0Z"/>
+  <circle cx="518" cy="194" r="144" fill="#2563eb"/>
+  <path d="M388 250 543 78l87 204-201 10z" fill="#f1f5f9"/>
+  <circle cx="524" cy="216" r="37" fill="#f59e0b"/>
+  <path d="M360 310h360" stroke="#f1f5f9" stroke-width="2" stroke-dasharray="5 7"/>
+  <g fill="#132947" font-family="Arial,sans-serif" font-weight="700">
+    <text x="35" y="68" font-size="19" letter-spacing="3">TIKETIN / DEMO</text>
+    <text x="33" y="151" font-size="53">RUANG</text>
+    <text x="33" y="205" font-size="53">BELAJAR</text>
+  </g>
+  <text x="36" y="348" fill="#132947" font-family="Arial,sans-serif" font-size="17" font-weight="700">SEMINAR &amp; WORKSHOP</text>
+</svg>

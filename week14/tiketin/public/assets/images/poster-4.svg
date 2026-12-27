@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="415" viewBox="0 0 720 415">
+  <rect width="720" height="415" fill="#123b72"/>
+  <path fill="#2563eb" d="M460 0h260v415H380z"/>
+  <g fill="#f1f5f9"><circle cx="492" cy="130" r="49"/><circle cx="609" cy="130" r="49"/><path d="M416 286v-29a76 76 0 0 1 152 0v29zm117 0v-29a76 76 0 0 1 152 0v29z"/></g>
+  <circle cx="552" cy="204" r="32" fill="#f59e0b"/>
+  <g fill="#fff" font-family="Arial,sans-serif" font-weight="700">
+    <text x="35" y="68" font-size="19" letter-spacing="3">TIKETIN / DEMO</text>
+    <text x="34" y="171" font-size="52">RUANG</text>
+    <text x="34" y="228" font-size="52">TEMU</text>
+    <text x="36" y="348" font-size="17">KEGIATAN KOMUNITAS</text>
+  </g>
+</svg>
